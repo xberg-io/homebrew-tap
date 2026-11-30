@@ -7,6 +7,13 @@ class LibhtmlToMarkdown < Formula
   version "3.24.0"
   license "MIT"
 
+  bottle do
+    root_url "https://github.com/xberg-io/html-to-markdown/releases/download/v3.24.0"
+    sha256 cellar: :any_skip_relocation, arm64_linux: "77f0483e6e8ea02b5a37afd1a65c010ab0c1abea0db181da0844157a5d968f71"
+    sha256 cellar: :any, arm64_sequoia: "971ebb02199076ee360d9a8b0719ed5af85ae310d0db6e5cbcdacb6d50561fd9"
+    sha256 cellar: :any_skip_relocation, x86_64_linux: "ded3d3189e23bccb947e34f791a171978fe2716687905d141a1a25bb94b1f26d"
+  end
+
   on_macos do
     on_arm do
       url "https://github.com/xberg-io/html-to-markdown/releases/download/v#{version}/html-to-markdown-rs-ffi-v#{version}-aarch64-apple-darwin.tar.gz"

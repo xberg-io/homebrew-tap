@@ -7,6 +7,13 @@ class HtmlToMarkdown < Formula
   version "3.24.0"
   license "MIT"
 
+  bottle do
+    root_url "https://github.com/xberg-io/html-to-markdown/releases/download/v3.24.0"
+    sha256 cellar: :any_skip_relocation, arm64_linux: "7f66380f429958340586f311f025d505540d05eae095856adf17c1ba567be99b"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "1b7bb1db69802bfa35dfd386cd08928525e74bad892796382cb57a2ec50e5ee8"
+    sha256 cellar: :any_skip_relocation, x86_64_linux: "4ebe790e177fd3d1b5c1fe331fa9e5a4dd3342d79307a0aa2204658518585851"
+  end
+
   # macOS is Apple Silicon only -- the CLI no longer ships an x86_64-apple-darwin build.
   # The url MUST stay at on_macos scope rather than inside an on_arm block. Homebrew
   # validates a formula under EVERY os/arch pair, so an Intel-macOS simulation that finds no
