@@ -4,37 +4,30 @@
 class TsPack < Formula
   desc "Tree-sitter language pack CLI - download and manage 371 parser grammars"
   homepage "https://github.com/xberg-io/tree-sitter-language-pack"
-  version "1.28.0"
+  version "1.28.1"
   license any_of: ["MIT", "Apache-2.0"]
-
-  bottle do
-    root_url "https://github.com/xberg-io/tree-sitter-language-pack/releases/download/v1.28.0"
-    sha256 cellar: :any_skip_relocation, arm64_linux: "6296618b683c4b7df8772dfd7992b3504c905d03b7d84a9115e976c4c8ed4d17"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "144d5f4e3681b92a2afc20982364008e980085f2603c39998910d5ea3404b357"
-    sha256 cellar: :any_skip_relocation, x86_64_linux: "00f948c29b75ec0c4b60d3bc560cbf54ad2f783958b136fac5eb4a7fb08d2dfe"
-  end
 
   on_macos do
     on_arm do
       url "https://github.com/xberg-io/tree-sitter-language-pack/releases/download/v#{version}/ts-pack-aarch64-apple-darwin.tar.gz"
-      sha256 "370ed25b7ae136cf3f47a87858f8ac17b03a44e36d3541e70f717f1fd716b8ce"
+      sha256 "8b99d5e9c190027e62bc8aaa0ca75cbdd9b1dbd1a52d4f14aae7800846ebe629"
     end
 
     on_intel do
       url "https://github.com/xberg-io/tree-sitter-language-pack/releases/download/v#{version}/ts-pack-x86_64-apple-darwin.tar.gz"
-      sha256 "b3adbb3f9edfca4145f8334ad9678b9c047b81a21c42344cc9e07fd42391ede7"
+      sha256 "1f0dd852524be24a4232d04e8a96fe06c3f4bfadf05e7e7be2fcd3ad829d122a"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/xberg-io/tree-sitter-language-pack/releases/download/v#{version}/ts-pack-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "d641c48802037c354729898aab8c79d2e223e6859086a6c4fbf3d98e7973fd5a"
+      sha256 "39a15af7c72b6ca7e4650ea06a20bd2717dc39fce533ad8e3e15337d96507794"
     end
 
     on_intel do
       url "https://github.com/xberg-io/tree-sitter-language-pack/releases/download/v#{version}/ts-pack-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "8e2a38263371bdf39bd2272c97e2fabfa6e2bf0072f9ddca050c8e22c85ece2a"
+      sha256 "c6d2cf7aa4032e45914794e47eefddabd1f1a29d75238bec794b91038e101a99"
     end
   end
 
