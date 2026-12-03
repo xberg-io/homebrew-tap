@@ -4,37 +4,30 @@
 class LibtsPack < Formula
   desc "C library for tree-sitter language pack (FFI bindings)"
   homepage "https://github.com/xberg-io/tree-sitter-language-pack"
-  version "1.28.1"
+  version "1.29.0"
   license any_of: ["MIT", "Apache-2.0"]
-
-  bottle do
-    root_url "https://github.com/xberg-io/tree-sitter-language-pack/releases/download/v1.28.1"
-    sha256 cellar: :any_skip_relocation, arm64_linux: "78e180f916668d1541d2f0dfd242bbfe06ec26b9c26ee6d04d4f4a934cacc693"
-    sha256 cellar: :any, arm64_sequoia: "008e0c5ccea896c87c17cabadca47a6a05d15d665bf3cc4cbc097341d49f644c"
-    sha256 cellar: :any_skip_relocation, x86_64_linux: "cb6ffd3513dbf4113ff60bcee337378e30f01dcc842d8fbe2765e35af491a112"
-  end
 
   on_macos do
     on_arm do
       url "https://github.com/xberg-io/tree-sitter-language-pack/releases/download/v#{version}/tree-sitter-language-pack-ffi-v#{version}-aarch64-apple-darwin.tar.gz"
-      sha256 "c47eef3589f3aac4f662a504d8f7c5bb8055314384160657ea5eb1a73ac20a90"
+      sha256 "4e8a2ee928842830dfd1c2403d59fe17e750f60b3c7ce710b88a4a5f24ba97d9"
     end
 
     on_intel do
       url "https://github.com/xberg-io/tree-sitter-language-pack/releases/download/v#{version}/tree-sitter-language-pack-ffi-v#{version}-x86_64-apple-darwin.tar.gz"
-      sha256 "ef0e801bd837c5aa7c82f6d2cc9c95af4aef36b5fd44276235683e05ea37ffe8"
+      sha256 "ad9b533a05cf59cd69fef786d1d13d9c8720fbb8df011af10190e4cca2751f45"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/xberg-io/tree-sitter-language-pack/releases/download/v#{version}/tree-sitter-language-pack-ffi-v#{version}-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "4d5af19685f3b8c8c301344dd207bd662dd249a0298d50df28178025f5b94ada"
+      sha256 "0b7a15916a49a229dc7f39fdf24cf19cbb4e8652e5d9af2705e1209748086ff9"
     end
 
     on_intel do
       url "https://github.com/xberg-io/tree-sitter-language-pack/releases/download/v#{version}/tree-sitter-language-pack-ffi-v#{version}-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "62c1182c08c28d234e82f1bae56b01ef9b22299d72d2e43c76905c1396ba4ff4"
+      sha256 "22b1fa0582919222c73a1ac0afccc2b193ffe67e3f5c56a6acfeb77f67c5eaef"
     end
   end
 
