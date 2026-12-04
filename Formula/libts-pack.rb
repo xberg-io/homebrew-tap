@@ -14,16 +14,11 @@ class LibtsPack < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux: "b4b53cebb15cdca30aca4a55c40ed652a583e11fb42c3e8eea14fbb2a090acb0"
   end
 
+  # macOS is Apple Silicon only; see formula-maintenance for why the url stays at on_macos scope.
   on_macos do
-    on_arm do
-      url "https://github.com/xberg-io/tree-sitter-language-pack/releases/download/v#{version}/tree-sitter-language-pack-ffi-v#{version}-aarch64-apple-darwin.tar.gz"
-      sha256 "4e8a2ee928842830dfd1c2403d59fe17e750f60b3c7ce710b88a4a5f24ba97d9"
-    end
-
-    on_intel do
-      url "https://github.com/xberg-io/tree-sitter-language-pack/releases/download/v#{version}/tree-sitter-language-pack-ffi-v#{version}-x86_64-apple-darwin.tar.gz"
-      sha256 "ad9b533a05cf59cd69fef786d1d13d9c8720fbb8df011af10190e4cca2751f45"
-    end
+    url "https://github.com/xberg-io/tree-sitter-language-pack/releases/download/v#{version}/tree-sitter-language-pack-ffi-v#{version}-aarch64-apple-darwin.tar.gz"
+    sha256 "4e8a2ee928842830dfd1c2403d59fe17e750f60b3c7ce710b88a4a5f24ba97d9"
+    depends_on arch: :arm64
   end
 
   on_linux do

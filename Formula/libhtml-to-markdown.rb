@@ -14,16 +14,11 @@ class LibhtmlToMarkdown < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux: "ded3d3189e23bccb947e34f791a171978fe2716687905d141a1a25bb94b1f26d"
   end
 
+  # macOS is Apple Silicon only; see formula-maintenance for why the url stays at on_macos scope.
   on_macos do
-    on_arm do
-      url "https://github.com/xberg-io/html-to-markdown/releases/download/v#{version}/html-to-markdown-rs-ffi-v#{version}-aarch64-apple-darwin.tar.gz"
-      sha256 "4c9df54fce54f6ade9f6b24dcff67a728b1fbcab23a016c525104debcb5c33c2"
-    end
-
-    on_intel do
-      url "https://github.com/xberg-io/html-to-markdown/releases/download/v#{version}/html-to-markdown-rs-ffi-v#{version}-x86_64-apple-darwin.tar.gz"
-      sha256 "81899a245362d29d6f4b784649d7018881275658ae9e43aa847872817a765157"
-    end
+    url "https://github.com/xberg-io/html-to-markdown/releases/download/v#{version}/html-to-markdown-rs-ffi-v#{version}-aarch64-apple-darwin.tar.gz"
+    sha256 "4c9df54fce54f6ade9f6b24dcff67a728b1fbcab23a016c525104debcb5c33c2"
+    depends_on arch: :arm64
   end
 
   on_linux do

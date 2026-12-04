@@ -23,14 +23,8 @@ class Xberg < Formula
   depends_on "openssl@3"
   depends_on "tesseract"
 
-  # Intel macOS has no static ONNX Runtime prebuilt (ort dropped x86_64-apple-darwin
-  # in v2.0.0-rc.11; Microsoft dropped onnxruntime-osx-x86_64 after 1.23), so that
-  # build loads ONNX Runtime dynamically from the onnxruntime formula at runtime.
-  # arm64 macOS and Linux keep the statically-linked ONNX Runtime and need nothing here.
   on_macos do
-    on_intel do
-      depends_on "onnxruntime"
-    end
+    depends_on arch: :arm64
   end
 
   def install
@@ -38,32 +32,14 @@ class Xberg < Formula
     ENV["MACOSX_DEPLOYMENT_TARGET"] = "15.0" if OS.mac?
     ENV["OPENSSL_DIR"] = Formula["openssl"].opt_prefix
 
-    if OS.mac? && Hardware::CPU.intel?
-      # Build with load-dynamic (no static x86_64-mac prebuilt exists) and point
-      # ort at the Homebrew onnxruntime dylib via a small env wrapper, since ort
-      # dlopens libonnxruntime.dylib at runtime rather than linking it.
-      system(
-        "cargo",
-        "install",
-        "--features",
-        "api,mcp,mcp-http,ort-dynamic,heic",
-        *std_cargo_args(path: "crates/xberg-cli")
-      )
-      libexec.install(bin / "xberg")
-      (bin / "xberg").write_env_script(
-        libexec / "xberg",
-        ORT_DYLIB_PATH: "#{Formula["onnxruntime"].opt_lib}/libonnxruntime.dylib"
-      )
-    else
-      # `cargo install --root #{prefix}` (via std_cargo_args) already installs the
-      # real binary at #{prefix}/bin/xberg — nothing else to do. (A previous
-      # `bin.install_symlink(bin/"xberg" => "xberg")` here force-overwrote that
-      # binary with a self-referential dangling symlink, producing empty bottles;
-      # see xberg-io/xberg#1356.)
-      # `heic` re-adds HEIC/HEIF (dropped from the CLI default for #1361 so
-      # `cargo install` works on stock Windows); Homebrew has libheif as a dep.
-      system("cargo", "install", "--features", "api,mcp,mcp-http,heic", *std_cargo_args(path: "crates/xberg-cli"))
-    end
+    # `cargo install --root #{prefix}` (via std_cargo_args) already installs the
+    # real binary at #{prefix}/bin/xberg — nothing else to do. (A previous
+    # `bin.install_symlink(bin/"xberg" => "xberg")` here force-overwrote that
+    # binary with a self-referential dangling symlink, producing empty bottles;
+    # see xberg-io/xberg#1356.)
+    # `heic` re-adds HEIC/HEIF (dropped from the CLI default for #1361 so
+    # `cargo install` works on stock Windows); Homebrew has libheif as a dep.
+    system("cargo", "install", "--features", "api,mcp,mcp-http,heic", *std_cargo_args(path: "crates/xberg-cli"))
   end
 
   test do

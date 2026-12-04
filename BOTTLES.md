@@ -16,7 +16,6 @@ Pre-built bottles are available for:
 
 - **macOS ARM64 (Sequoia)** - Latest Apple Silicon Macs
 - **macOS ARM64 (Sonoma)** - Apple Silicon Macs (2021+)
-- **macOS Intel (Ventura)** - Intel-based Macs running Ventura or later
 - **Linux x86_64** - Standard 64-bit Linux systems
 
 ## How Bottles are Built
@@ -42,7 +41,6 @@ Bottles should be built in CI for each target platform:
 
 1. **Linux x86_64**: Build on Ubuntu (GitHub Actions or similar)
 2. **macOS ARM64**: Build on GitHub Actions' `macos-26` runner
-3. **macOS Intel**: Build on GitHub Actions' `macos-26-intel` runner
 
 Each build should:
 

@@ -37,7 +37,7 @@ review the bot commits when `verify-bottles` fails.
 
 ### Invariants
 
-- When a formula ships no Intel macOS artifact (`html-to-markdown.rb`), put its macOS `url` at `on_macos` scope
+- macOS is Apple Silicon only. Put each formula's macOS `url` at `on_macos` scope
   with `depends_on arch: :arm64`, never in a lone `on_arm`: Homebrew evaluates every os/arch pair, and one formula
   with no URL makes the whole tap untappable. Formulas with both archs use `on_arm`/`on_intel` pairs. Check with
   `brew readall --os=all --arch=all xberg-io/tap`.

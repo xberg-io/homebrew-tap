@@ -14,16 +14,11 @@ class TsPack < Formula
     sha256 cellar: :any_skip_relocation, x86_64_linux: "6e628daf61d26e153be2581d8e4d7db8a4463f194a82df682a5fb3646749d6ad"
   end
 
+  # macOS is Apple Silicon only; see formula-maintenance for why the url stays at on_macos scope.
   on_macos do
-    on_arm do
-      url "https://github.com/xberg-io/tree-sitter-language-pack/releases/download/v#{version}/ts-pack-aarch64-apple-darwin.tar.gz"
-      sha256 "e082306bc1eb4f95a9c2194800b24b3248fa0ee1155be979e8a233e41f601900"
-    end
-
-    on_intel do
-      url "https://github.com/xberg-io/tree-sitter-language-pack/releases/download/v#{version}/ts-pack-x86_64-apple-darwin.tar.gz"
-      sha256 "3711724b3d39df265c6fe47165d8f694f0050c99d886f20ad9e1c4302cd099c5"
-    end
+    url "https://github.com/xberg-io/tree-sitter-language-pack/releases/download/v#{version}/ts-pack-aarch64-apple-darwin.tar.gz"
+    sha256 "e082306bc1eb4f95a9c2194800b24b3248fa0ee1155be979e8a233e41f601900"
+    depends_on arch: :arm64
   end
 
   on_linux do

@@ -35,7 +35,6 @@ Pre-built bottles are available for:
 
 - macOS ARM64 (Sequoia)
 - macOS ARM64 (Sonoma)
-- macOS Intel (Ventura and later)
 - Linux x86_64
 
 ## Uninstall
