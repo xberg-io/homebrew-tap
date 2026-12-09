@@ -4,15 +4,8 @@
 class HtmlToMarkdown < Formula
   desc "High-performance HTML to Markdown converter powered by Rust"
   homepage "https://github.com/xberg-io/html-to-markdown"
-  version "4.0.0"
+  version "4.0.1"
   license "MIT"
-
-  bottle do
-    root_url "https://github.com/xberg-io/html-to-markdown/releases/download/v4.0.0"
-    sha256 cellar: :any_skip_relocation, arm64_linux: "43fceeed240b935f417157faa0ef5988a5b457bb06da40c1cc7c55b39ec24674"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "2b0d63a3f6565ba6479ad7e99434b95f828582b377710653de0b2d9ca4ca2b20"
-    sha256 cellar: :any_skip_relocation, x86_64_linux: "1bbd4e8b1d7adaf4c5ac41b19a4f8344408fdb7cd59e00780c024ee252819c75"
-  end
 
   # macOS is Apple Silicon only -- the CLI no longer ships an x86_64-apple-darwin build.
   # The url MUST stay at on_macos scope rather than inside an on_arm block. Homebrew
@@ -24,19 +17,19 @@ class HtmlToMarkdown < Formula
   # accurate message. Check with `brew readall --os=all --arch=all xberg-io/tap`.
   on_macos do
     url "https://github.com/xberg-io/html-to-markdown/releases/download/v#{version}/cli-aarch64-apple-darwin.tar.gz"
-    sha256 "c67357d28ce2768bf61a67d9ae1911219c8fefd2d7d08facd415577ebb09af78"
+    sha256 "e8d5daef5e9e7e01a04e861269ead280792fd7fb645e555a12ee44cdc8a4b359"
     depends_on arch: :arm64
   end
 
   on_linux do
     on_arm do
       url "https://github.com/xberg-io/html-to-markdown/releases/download/v#{version}/cli-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "a0f841a14e94d46316e1dd3503b8655d8bdd1759b7b9b15d58976259cb400adc"
+      sha256 "eb6949755a265411a0771bf94f238d2724ff107202fdcb1b0ac759a7317f7d58"
     end
 
     on_intel do
       url "https://github.com/xberg-io/html-to-markdown/releases/download/v#{version}/cli-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "c2c91813c2bd9945a301eea5fe3a049ac42836619e78e02fa17f5c7fde0f280d"
+      sha256 "d2fa966889ebc037f5c75720443fe86b433f45b1802550525d4b4e157be01e0f"
     end
   end
 
