@@ -7,6 +7,13 @@ class TsPack < Formula
   version "2.2.0"
   license any_of: ["MIT", "Apache-2.0"]
 
+  bottle do
+    root_url "https://github.com/xberg-io/tree-sitter-language-pack/releases/download/v2.2.0"
+    sha256 cellar: :any_skip_relocation, arm64_linux: "de493a704cbaf7d882570529d97ac959d68619e22ca86de9313e63cfcb9c26a5"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "ada037da44c70d840231cfcb8b3cbd1dde8cf0e325e86b50c57730711bb5e6ee"
+    sha256 cellar: :any_skip_relocation, x86_64_linux: "ac00b1bb80159e8a860bc687beabed46fec187291d4e1d236168ca5cfbeebd8e"
+  end
+
   on_macos do
     depends_on arch: :arm64
 

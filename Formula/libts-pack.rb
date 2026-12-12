@@ -7,6 +7,13 @@ class LibtsPack < Formula
   version "2.2.0"
   license any_of: ["MIT", "Apache-2.0"]
 
+  bottle do
+    root_url "https://github.com/xberg-io/tree-sitter-language-pack/releases/download/v2.2.0"
+    sha256 cellar: :any_skip_relocation, arm64_linux: "9c1454b0abf4f2a197996ec602f601ead4eedf2279ca855f5cad8915c1189179"
+    sha256 cellar: :any, arm64_sequoia: "188d307399cab006b7378843e2ecc99ba80f1669efde6650ac7075eb0b070f35"
+    sha256 cellar: :any_skip_relocation, x86_64_linux: "e1c1cf46c0eb5a253484fc75507f0bc68476b0d06ba38000d71acd295d924d9d"
+  end
+
   on_macos do
     depends_on arch: :arm64
 
