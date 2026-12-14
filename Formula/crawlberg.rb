@@ -8,6 +8,13 @@ class Crawlberg < Formula
   sha256 'd0052a9a831235699cba20acd2f456dc31bdfe5017e020f7657b3a9044e05ba8'
   license "Elastic-2.0"
 
+  bottle do
+    root_url "https://github.com/xberg-io/crawlberg/releases/download/v2.1.0"
+    sha256 cellar: :any, arm64_linux: "167dd9f21e77ae6448158c0a17052d01a918f90757d780695ec1520731dd3d40"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "469bacd4f1065c132ce197be44e3d9a46026473a2359f05898b2e36750935795"
+    sha256 cellar: :any, x86_64_linux: "df805f6fa195dbe641ec8abbeb3850285e494cf7a570b3e99a8b4d8434862736"
+  end
+
   head "https://github.com/xberg-io/crawlberg.git", branch: "main"
 
   depends_on "cmake" => :build
