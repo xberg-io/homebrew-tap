@@ -1,4 +1,4 @@
-required_version = ">=0.36.0"
+required_version = ">=0.40.0"
 
 [discovery]
 exclude = ["/.ai-rulez/.generated-manifest.json", "/.mcp.json"]
@@ -7,24 +7,10 @@ exclude = ["/.ai-rulez/.generated-manifest.json", "/.mcp.json"]
 stages = ["pre-commit"]
 
 [hooks.builtin]
-# Formula/*.rb are Homebrew formulas: they follow Homebrew DSL idiom (`url "..."`
-# without parens, EOS heredocs, etc.) and are audited by `brew style`, not poly's
-# generic rubocop. Exclude them so the hooks don't rewrite them into non-idiomatic
-# Ruby that `brew audit` would then reject.
-lint = { exclude = ["**/*.lock", "Formula/**", "/.ai-rulez/.generated-manifest.json", "/.mcp.json"] }
-fmt = { exclude = ["**/*.lock", "Formula/**", "/.ai-rulez/.generated-manifest.json", "/.mcp.json"] }
+lint = true
+fmt = true
 commit = { stages = ["commit-msg"] }
-file_safety = { exclude = ["**/*.lock", "/.ai-rulez/.generated-manifest.json", "/.mcp.json"] }
-
-# --- catalog tools (standalone binaries, PATH-probed) ---
-[tools.rubocop]
-enabled = true
-
-[tools.shfmt]
-enabled = true
-
-[tools.shellcheck]
-enabled = true
+file_safety = true
 
 [tools.actionlint]
 enabled = true

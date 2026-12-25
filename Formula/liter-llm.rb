@@ -18,8 +18,8 @@ class LiterLlm < Formula
   head "https://github.com/xberg-io/liter-llm.git", branch: "main"
 
   depends_on "rust" => :build
-  depends_on 'protobuf' => :build
-  depends_on 'openssl@3' => :build
+  depends_on "protobuf" => :build
+  depends_on "openssl@3" => :build
 
   def install
     # ~keep Bottles are tagged for macOS 15, the org floor; Homebrew would otherwise target the build host.

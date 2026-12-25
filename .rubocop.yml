@@ -14,6 +14,13 @@ Style/Documentation:
 Naming/HeredocDelimiterNaming:
   Enabled: false
 
+# Homebrew style uses double quotes; `brew style` enforces the same.
+Style/StringLiterals:
+  EnforcedStyle: double_quotes
+
+Style/StringLiteralsInInterpolation:
+  EnforcedStyle: double_quotes
+
 # Formula files can exceed default line length
 Layout/LineLength:
   Max: 150
@@ -21,4 +28,7 @@ Layout/LineLength:
 # Homebrew formula install/test blocks use DSL methods (install, inreplace, etc.)
 # that inflate ABC size metrics; not meaningful for declarative formulas.
 Metrics/AbcSize:
+  Enabled: false
+
+Metrics/MethodLength:
   Enabled: false

@@ -4,8 +4,8 @@
 class Crawlberg < Formula
   desc "High-performance web crawling engine CLI"
   homepage "https://github.com/xberg-io/crawlberg"
-  url 'https://github.com/xberg-io/crawlberg/archive/v2.1.1.tar.gz'
-  sha256 'f6195de8dbf199b1fb6550ec53b2e1f76ca40e2adda35edd2eccd255c8bae06a'
+  url "https://github.com/xberg-io/crawlberg/archive/v2.1.1.tar.gz"
+  sha256 "f6195de8dbf199b1fb6550ec53b2e1f76ca40e2adda35edd2eccd255c8bae06a"
   license "Elastic-2.0"
 
   bottle do
