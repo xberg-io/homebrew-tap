@@ -4,16 +4,9 @@
 class Crawlberg < Formula
   desc "High-performance web crawling engine CLI"
   homepage "https://github.com/xberg-io/crawlberg"
-  url "https://github.com/xberg-io/crawlberg/archive/v2.1.1.tar.gz"
-  sha256 "f6195de8dbf199b1fb6550ec53b2e1f76ca40e2adda35edd2eccd255c8bae06a"
+  url 'https://github.com/xberg-io/crawlberg/archive/v2.2.0.tar.gz'
+  sha256 '92dbb03b30675f9e310e0c6906fb6e92d0a7c585799651943a45108c967000f5'
   license "Elastic-2.0"
-
-  bottle do
-    root_url "https://github.com/xberg-io/crawlberg/releases/download/v2.1.1"
-    sha256 cellar: :any, arm64_linux: "1e327e5035c85063881c3fc5d2f608061a8d1902fd39711c47f6e67828066c46"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "753a92781e1857ca45f3f89ce875288008dfb2614546ecc973f9da626036f51e"
-    sha256 cellar: :any, x86_64_linux: "e1315ab6b2d458152cea3d172fa27a683ae974fa27de5035d77c5fb65658e10c"
-  end
 
   head "https://github.com/xberg-io/crawlberg.git", branch: "main"
 
