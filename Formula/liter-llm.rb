@@ -9,10 +9,10 @@ class LiterLlm < Formula
   license "MIT"
 
   bottle do
-    root_url "https://github.com/xberg-io/liter-llm/releases/download/v3.1.0"
-    sha256 cellar: :any, arm64_linux: "10e3c175b4f043a6a280fb01b100f2e40ecc83770af707a3bb070da3dc1d0dc3"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4c52d81d956501cfde60de4cf414fc83e5d9a59dbd5b231703bfc6ba646a00f3"
-    sha256 cellar: :any, x86_64_linux: "55932ac0008b637bf63de77cba855424d7e2be3b98a177bc12458358bcbd3b5e"
+    root_url "https://github.com/xberg-io/liter-llm/releases/download/v3.2.0"
+    sha256 cellar: :any, arm64_linux: "ff015d0297fdbb504da6cb8e98d1afe6146f4e66af85b79f5ba94073cf2a3322"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "4e02b3af7fdad308273c9117ce5b0a74d2e9572792d21b02e75a96d2d50fc805"
+    sha256 cellar: :any, x86_64_linux: "a4653451720b78658911fa1d3e3d1627b2ea92517b3fe6919c72979f9f2e2777"
   end
 
   head "https://github.com/xberg-io/liter-llm.git", branch: "main"
