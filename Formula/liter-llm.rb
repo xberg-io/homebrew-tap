@@ -4,8 +4,8 @@
 class LiterLlm < Formula
   desc "Universal LLM API client with native bindings for 14 languages"
   homepage "https://xberg.io"
-  url "https://github.com/xberg-io/liter-llm/archive/v3.2.1.tar.gz"
-  sha256 "aa09d0e48d2ca4742666e308742f6aeccd8ce2e110da552475a06b551f859d3a"
+  url "https://github.com/xberg-io/liter-llm/archive/v3.3.0.tar.gz"
+  sha256 "0f3730de2635e3f432cb0c6121109b6c3757d89c940726c76130bb803891be24"
   license "MIT"
 
   bottle do
