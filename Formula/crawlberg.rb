@@ -6,7 +6,7 @@ class Crawlberg < Formula
   homepage "https://github.com/xberg-io/crawlberg"
   url 'https://github.com/xberg-io/crawlberg/archive/v2.2.0.tar.gz'
   sha256 '92dbb03b30675f9e310e0c6906fb6e92d0a7c585799651943a45108c967000f5'
-  license "Elastic-2.0"
+  license "MIT"
 
   bottle do
     root_url "https://github.com/xberg-io/crawlberg/releases/download/v2.2.0"

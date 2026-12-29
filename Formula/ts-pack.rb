@@ -5,7 +5,7 @@ class TsPack < Formula
   desc "Tree-sitter language pack CLI - download and manage 461 parser grammars"
   homepage "https://github.com/xberg-io/tree-sitter-language-pack"
   version "2.3.0"
-  license any_of: ["MIT", "Apache-2.0"]
+  license "MIT"
 
   bottle do
     root_url "https://github.com/xberg-io/tree-sitter-language-pack/releases/download/v2.3.0"
