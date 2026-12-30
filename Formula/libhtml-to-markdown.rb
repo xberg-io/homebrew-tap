@@ -4,33 +4,26 @@
 class LibhtmlToMarkdown < Formula
   desc "C library for HTML to Markdown conversion (FFI bindings)"
   homepage "https://github.com/xberg-io/html-to-markdown"
-  version "4.2.1"
+  version "4.3.0"
   license "MIT"
-
-  bottle do
-    root_url "https://github.com/xberg-io/html-to-markdown/releases/download/v4.2.1"
-    sha256 cellar: :any_skip_relocation, arm64_linux: "c8ef6a818b636854fdd1669ec9c1cc1a095351d49ec453db2396e5159cdd38c6"
-    sha256 cellar: :any, arm64_sequoia: "0328ed7a5a6ba96896d542b91fa1994987c745359c4eaa031c67bbf795356ef4"
-    sha256 cellar: :any_skip_relocation, x86_64_linux: "c2661ea2558bf8b74de35bec4d2dae4282669dae787f6d2fc9c55f2e9f555d21"
-  end
 
   # macOS is Apple Silicon only. The url stays at on_macos scope, not in an on_arm block, so
   # Homebrew's every-os/arch validation always finds a url; depends_on refuses Intel installs.
   on_macos do
     url "https://github.com/xberg-io/html-to-markdown/releases/download/v#{version}/html-to-markdown-rs-ffi-v#{version}-aarch64-apple-darwin.tar.gz"
-    sha256 "6f5ec05fd44a645fb7bcb5c7a6e523e775bf6ce17ded8721cdaf13cacf285981"
+    sha256 "b88b61e20c39b1a629a400cf36332bad28f899e78710a1230e5ca2cef61d9c61"
     depends_on arch: :arm64
   end
 
   on_linux do
     on_arm do
       url "https://github.com/xberg-io/html-to-markdown/releases/download/v#{version}/html-to-markdown-rs-ffi-v#{version}-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "d734a2a63987c5180facfa1d813dd263391d49ea08da19597ec6df9061bc9704"
+      sha256 "bab906c8013fa11a455eeb067db66706fd261ce4948e6955d9a150c9a23d6f9e"
     end
 
     on_intel do
       url "https://github.com/xberg-io/html-to-markdown/releases/download/v#{version}/html-to-markdown-rs-ffi-v#{version}-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "26e97c8150d88aabc8eba252456dd07435a66bdce2e9f6c97c47f41833a78e16"
+      sha256 "b0f983b3bf193fdee87405707f4d9ef04adbe535df61288b3cd2df4a1e3f5bdd"
     end
   end
 
