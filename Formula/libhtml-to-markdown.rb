@@ -7,6 +7,13 @@ class LibhtmlToMarkdown < Formula
   version "4.3.0"
   license "MIT"
 
+  bottle do
+    root_url "https://github.com/xberg-io/html-to-markdown/releases/download/v4.3.0"
+    sha256 cellar: :any_skip_relocation, arm64_linux: "c0ffb08dcd90d92a4e2b16dd5f765f05baac451ac4667d325464e41ecf6f7571"
+    sha256 cellar: :any, arm64_sequoia: "f977d31ae6a932e17ce21364be4b416f430d97ef9f8587bcb679bcfe04490f19"
+    sha256 cellar: :any_skip_relocation, x86_64_linux: "edf92f6482e8fe3d0bcca92c40198bbb8ce2bb88040d6e7d41de7b9c710caaa6"
+  end
+
   # macOS is Apple Silicon only. The url stays at on_macos scope, not in an on_arm block, so
   # Homebrew's every-os/arch validation always finds a url; depends_on refuses Intel installs.
   on_macos do
