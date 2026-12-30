@@ -4,32 +4,25 @@
 class LibtsPack < Formula
   desc "C library for tree-sitter language pack (FFI bindings)"
   homepage "https://github.com/xberg-io/tree-sitter-language-pack"
-  version "2.3.0"
+  version "2.4.0"
   license "MIT"
-
-  bottle do
-    root_url "https://github.com/xberg-io/tree-sitter-language-pack/releases/download/v2.3.0"
-    sha256 cellar: :any_skip_relocation, arm64_linux: "f7c47ad75302bed53b44c25d1f6d37752f89a57e00b03c5ee24dde797773869b"
-    sha256 cellar: :any, arm64_sequoia: "004dea1e100692346076f862c5b3a406cd1d99b83decb605a71377893e49fe94"
-    sha256 cellar: :any_skip_relocation, x86_64_linux: "51c3439d9788a8203cf2dfd96d9ef408fc5ee14197b95f04150e14d9ae51d567"
-  end
 
   on_macos do
     depends_on arch: :arm64
 
     url "https://github.com/xberg-io/tree-sitter-language-pack/releases/download/v#{version}/tree-sitter-language-pack-ffi-v#{version}-aarch64-apple-darwin.tar.gz"
-    sha256 "16cefb243ddbdaea6265875b8deea6a8276c23d78839df922c00a43a7b9e5021"
+    sha256 "4c8634b32b6eb8212002a73f53cba84e1a45741b2c412274dcac9f1f7b4be64d"
   end
 
   on_linux do
     on_arm do
       url "https://github.com/xberg-io/tree-sitter-language-pack/releases/download/v#{version}/tree-sitter-language-pack-ffi-v#{version}-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "ddb5af1ee1e49917e585923f75b0db502437362585bf157a6fccfee69a6b75c9"
+      sha256 "3d0977456752e8a811464f99d751d80a9e269641f3a71d5a1bcad23b4686cad4"
     end
 
     on_intel do
       url "https://github.com/xberg-io/tree-sitter-language-pack/releases/download/v#{version}/tree-sitter-language-pack-ffi-v#{version}-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "94137aee0e704ca1ad9d1a3a2c70e32c0a6a3faa1431f44c3880496c85491b41"
+      sha256 "690462ce7513358bf0d243ae34ef722bb8a19c30d3a03b41824dcca03a6824c7"
     end
   end
 

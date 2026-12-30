@@ -2,34 +2,27 @@
 # frozen_string_literal: true
 
 class TsPack < Formula
-  desc "Tree-sitter language pack CLI - download and manage 461 parser grammars"
+  desc "Tree-sitter language pack CLI - download and manage 587 parser grammars"
   homepage "https://github.com/xberg-io/tree-sitter-language-pack"
-  version "2.3.0"
+  version "2.4.0"
   license "MIT"
-
-  bottle do
-    root_url "https://github.com/xberg-io/tree-sitter-language-pack/releases/download/v2.3.0"
-    sha256 cellar: :any_skip_relocation, arm64_linux: "f962b7390c46ededf95ca9cfa6f4b0ca1cca107318f654086906f616a5500211"
-    sha256 cellar: :any_skip_relocation, arm64_sequoia: "d7cd8044b3d874e5e92b66cf577fede1089f056d435b6338d53d928f7f8a8b12"
-    sha256 cellar: :any_skip_relocation, x86_64_linux: "984540d605859a63d708c5bfadeb608022a36bf7297529d0e776e5051fb84402"
-  end
 
   on_macos do
     depends_on arch: :arm64
 
     url "https://github.com/xberg-io/tree-sitter-language-pack/releases/download/v#{version}/ts-pack-aarch64-apple-darwin.tar.gz"
-    sha256 "6d272defd0df9f208c3762169e0bc310e8394f5e3bea3292f20ac654809974a2"
+    sha256 "aa2b3bccfe50edad2b449f1f6118e0a409843615b2d3a30b7c7f58ca9c44ff82"
   end
 
   on_linux do
     on_arm do
       url "https://github.com/xberg-io/tree-sitter-language-pack/releases/download/v#{version}/ts-pack-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "2e620289f5676f89df1cda4f306201e787bb3ffd3a7323c864c5c34601197132"
+      sha256 "8a21cfcf4bc6d16b0161d2356c69791e7b34af8e491352e8dac568e79860eee2"
     end
 
     on_intel do
       url "https://github.com/xberg-io/tree-sitter-language-pack/releases/download/v#{version}/ts-pack-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "8eda949f63072db1389ae977876de8434d6e8b41d363aab57ed15b139628e8cb"
+      sha256 "be1c04ba36500d3e7e0ac83bfab5860408c1b4f270c36517c48576d5d97e83f1"
     end
   end
 
